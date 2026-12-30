@@ -1,0 +1,109 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<div id="psg">
+<style>
+#psg{max-width:420px;margin:0 auto;text-align:center;font-family:Karla,Helvetica,Arial,sans-serif;color:#1d2433;background:#e9edf2;padding:20px;border-radius:6px}
+#psg h2{margin:0 0 4px;font-size:24px;color:#1d2433}
+#psg p{margin:6px 0 12px;font-size:15px;color:#1d2433}
+#psg .card{aspect-ratio:2/3;background:#fff;padding:10px 10px 36px;box-shadow:0 8px 20px #1d243333;touch-action:pan-y;cursor:grab}
+#psg .pic{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#8b95a7 center/cover;color:#fff;font-weight:bold}
+#psg button{margin:16px 10px 0;border:2px solid #1d2433;background:#fff;color:#1d2433;border-radius:40px;padding:10px 24px;font-size:22px;cursor:pointer}
+#psg button:hover,#psg button:focus-visible{background:#ffd84d}
+ #psg h2{font-family:"Times New Roman",Times,serif;font-size:32px}
+#psg p{font-family:Helvetica,Arial,sans-serif}
+#psg h3{margin:14px 0 4px;font-size:22px;color:#1d2433}
+#psg .hero{aspect-ratio:2/3}
+#psg .row{text-align:left;font-size:14px;margin:10px 0}
+#psg .bar{height:12px;background:#fff;margin-top:4px}
+#psg .bar div{height:100%;background:#1d2433}
+</style>
+<div class="view" aria-live="polite"></div>
+<script>
+(function(){
+// 1. YOUR PHOTOS: paste an image link between the quotes, then set its style.
+var photos=[
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/80fa3965-77ea-48e2-ae2b-a918ea96e2c3_rw_1920.jpg?h=7513946f78990e4a16c8c7316f3a9ad2","city","DSC05411"], // man on stairs by bridge
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/89905765-589b-4142-9fae-c2da7f8174b6_rw_1920.jpg?h=ce6a947d8fa9037ccd278194cddf4f84","city","DSC04947"], // man with bandana
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/ea343085-83b3-493b-8b86-cfe31c546849_rw_1920.jpg?h=5e51eb3aaa749e5faa9a7919d5cb5eee","city","DSC05443"], // man at cafe window
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/7d6de987-ea63-4ad8-9461-3a5593c0f7f7_rw_1920.jpg?h=d4bbaf332b4d545592b829734fbfa335","city","DSC01770"], // woman by string lights
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/e6cf1aae-4bdb-49c7-a916-b1321d05f733_rw_1920.jpg?h=1f666bd684d7d8eeef15a0efda2d626b","golden","DSC02638"], // couple at mountain lake
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/bfbcf64d-6959-48bd-8a46-26acb349b876_rw_1920.jpg?h=1d89adb126ca2f3e6896705cd99516fa","golden","DSC03907"], // dip kiss
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/0e796174-b1fc-48d2-93b8-f385aa8fd712_rw_1920.jpg?h=c9015742f6b431749a841ab1f62959d8","golden","DSC04284"], // lift under tree
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/95dd423e-adac-4593-97c3-d545ee796ffc_rw_1920.jpg?h=16e0ddf93f77954c3a2c50fbf208cf91","city","DSC03850"], // winter mountain hug
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/c2d1a654-bad8-47bb-bf0f-3682c27c326b_rw_1920.jpg?h=f956df20186134a51b43c5d5267b4621","golden","DSC08462"], // woman in lupines
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/15a81b69-57c6-455f-90af-327a3b0c3ffb_rw_1920.jpg?h=0a5f26e16d8278f164fae0620294c2a1","golden","DSC09634"], // woman in tall grass
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/bd218719-6e2b-4c7a-877f-5504c8c77359_rw_1920.jpg?h=e25ae4ed1febc569f3684eca51d45c84","film","DSC01551"], // blurred dance twirl
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/76c2bb5a-946b-4ea7-adb5-a51f01c76bbe_rw_1920.jpg?h=d07020e5f6c7319105a7bb02f1424233","film","DSC04860"], // carry in field
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/397a3cf4-69ac-42a4-ac73-2d64562c3a77_rw_1920.jpg?h=cbaffdfc03364f7337d94ade61dac6d5","film","DSC06164"], // dip in the river
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/61a3afa5-0754-45b9-87b7-136a4356c140_rw_1920.jpg?h=3f656f65ec11fa53bcb4e7c5a795ef64","film","DSC03043"], // kiss on riverbank
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/e3a44946-d0e0-431e-9dd4-367f13c7ba1f_rw_1920.jpg?h=4c7e4283f70d6c38d870ed0599a3ed1c","film","DSC03289"], // Christmas tree twirl
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/e1023712-4b7f-4322-b329-2c71ce45a174_rw_1920.jpg?h=96e7a1eaf878fea3f1a5849554de82f9","moody","DSC02886"], // red neon portrait
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/18133554-cb1d-4a10-81bf-347904317c58_rw_1920.jpg?h=6c28cb1d5838937d2e9b1579a416e872","moody","DSC09706"], // black and white ring
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/effec602-33c3-494a-a0ff-a2215d9ea03f_rw_1920.jpg?h=05a414173fc9a1ab645d99e8235886f4","moody","DSC02341"], // kiss on stairs
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/8f1a25e6-ca87-4bc8-a839-e4dc26dac99c_rw_1920.jpg?h=ddfd8703680bef87c5d3c5d54cdac349","moody","DSC09063"], // sunset cowboy couple
+ ["https://cdn.myportfolio.com/4165d59b-b675-457d-b051-9a9c53ab675a/9b8e60b5-b177-4af9-a903-531763862513_rw_1920.jpg?h=21cf42447f64de6f4bab0b3fe210b875","moody","DSC08780"], // wedding under vines
+];
+// 2. YOUR STYLES: name and result description.
+var styles={
+ golden:["Sun-soaked","Warm light, glowing edges and lush color. You want a photo to feel like the best evening of summer."],
+ film:["Nostalgic Storyteller","Soft contrast, warm faded tones and a little haze. You like photos that feel like a memory."],
+ city:["Modern Edge","Clean lines, bold contrast and restrained color are your thing."],
+ moody:["Deep and Dramatic","You’re drawn to rich tones, strong light and dark surroundings that make the subject stand out."]
+};
+var view=document.querySelector("#psg .view"),deck,i,likes;
+function start(){
+ deck=photos.slice();
+ for(var a=deck.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=deck[a];deck[a]=deck[b];deck[b]=t;}
+ i=0;likes={};show();
+}
+function show(){
+ if(i>=deck.length)return result();
+ var p=deck[i];
+ view.innerHTML='<h2>Style Finder</h2><p>Press a thumbs up when you like a style and down when you don\u2019t.</p><p>Photo '+(i+1)+' of '+deck.length+'</p><div class="card"><div class="pic"></div></div><button type="button" aria-label="Dislike">👎</button><button type="button" aria-label="Like">👍</button>';
+ var pic=view.querySelector(".pic");
+ if(p[0])pic.style.backgroundImage='url("'+p[0]+'")';else pic.textContent=p[2]+" goes here";
+ var btn=view.querySelectorAll("button");
+ btn[0].onclick=function(){vote(false)};
+ btn[1].onclick=function(){vote(true)};
+ var card=view.querySelector(".card"),x=null;
+ card.onpointerdown=function(e){x=e.clientX;card.setPointerCapture(e.pointerId)};
+ card.onpointermove=function(e){if(x!==null){var d=e.clientX-x;card.style.transform="translateX("+d+"px) rotate("+d/20+"deg)"}};
+ card.onpointerup=function(e){var d=e.clientX-x;x=null;if(Math.abs(d)>80)vote(d>0);else card.style.transform=""};
+ card.onpointercancel=function(){x=null;card.style.transform=""};
+ card.ondragstart=function(){return false};
+}
+function vote(yes){
+ if(yes){var s=deck[i][1];likes[s]=(likes[s]||0)+1}
+ i++;show();
+}
+function result(){
+ var total={},best=0,top=[];
+ deck.forEach(function(p){total[p[1]]=(total[p[1]]||0)+1});
+ Object.keys(total).forEach(function(s){
+  var r=(likes[s]||0)/total[s];
+  if(r>best){best=r;top=[s]}else if(r===best&&r>0)top.push(s);
+ });
+ var names=Object.keys(styles),sum=0,pct={},rest=100;
+ names.forEach(function(s){sum+=(likes[s]||0)/(total[s]||1)});
+ if(sum){
+  var exact={};
+  names.forEach(function(s){exact[s]=(likes[s]||0)/(total[s]||1)/sum*100;pct[s]=Math.floor(exact[s]);rest-=pct[s]});
+  names.slice().sort(function(a,b){return (exact[b]-pct[b])-(exact[a]-pct[a])}).slice(0,rest).forEach(function(s){pct[s]++});
+ }
+ var html="<h2>Style Finder</h2>";
+ if(!top.length)html+="<h3>Tough critic!</h3><p>You passed on everything. Try another round.</p>";
+ else{
+  var mine=deck.filter(function(p){return p[1]===top[0]});
+  var pick=mine[Math.floor(Math.random()*mine.length)];
+  html+='<div class="pic hero">'+(pick[0]?"":pick[2]+" goes here")+'</div>';
+  if(top.length>2)html+="<h3>Eclectic</h3><p>You enjoy many styles and don\u2019t stick to just one.</p>";
+  else html+=top.map(function(s){return "<h3>"+styles[s][0]+"</h3><p>"+styles[s][1]+"</p>"}).join("");
+  html+="<h3>Your style mix</h3>"+names.slice().sort(function(a,b){return pct[b]-pct[a]}).map(function(s){return '<div class="row">'+styles[s][0]+": "+pct[s]+'%<div class="bar"><div style="width:'+pct[s]+'%"></div></div></div>'}).join("");
+ }
+ view.innerHTML=html+'<button type="button">Play again</button>';
+ if(pick&&pick[0])view.querySelector(".hero").style.backgroundImage='url("'+pick[0]+'")';
+ view.querySelector("button").onclick=start;
+}
+start();
+})();
+</script>
+</div>
